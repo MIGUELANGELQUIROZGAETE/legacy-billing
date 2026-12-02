@@ -1,0 +1,62 @@
+# Hallazgos que los escaneres DEBEN reportar en legacy-billing (job scanner-regression, ADR-0017).
+# Si un escaner deja de detectar alguno, el job falla. Los secretos son FALSOS.
+# id, tool, target (ruta o imagen), rule_or_cve, severity (la que informa la herramienta).
+system: legacy-billing
+findings:
+  # --- trivy fs -- SCA Java (verificado con Trivy 0.76.1, --scanners vuln --severity HIGH,CRITICAL)
+  - {id: LB-001, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2021-44228", severity: CRITICAL}
+  - {id: LB-002, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2021-45046", severity: CRITICAL}
+  - {id: LB-003, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2021-45105", severity: HIGH}
+  - {id: LB-004, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2022-22965", severity: CRITICAL}
+  - {id: LB-005, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2022-1471", severity: HIGH}
+  - {id: LB-006, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2020-36518", severity: HIGH}
+  - {id: LB-007, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2019-16942", severity: CRITICAL}
+  - {id: LB-008, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2019-16943", severity: CRITICAL}
+  - {id: LB-009, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2019-17531", severity: CRITICAL}
+  - {id: LB-010, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2019-20330", severity: CRITICAL}
+  - {id: LB-011, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2020-8840", severity: CRITICAL}
+  - {id: LB-012, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2020-9546", severity: CRITICAL}
+  - {id: LB-013, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2020-9547", severity: CRITICAL}
+  - {id: LB-014, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2020-9548", severity: CRITICAL}
+  - {id: LB-015, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2022-42003", severity: HIGH}
+  - {id: LB-016, tool: trivy, target: "billing-api/pom.xml", rule_or_cve: "CVE-2022-42004", severity: HIGH}
+  # --- trivy fs -- SCA npm
+  - {id: LB-017, tool: trivy, target: "billing-ui/package-lock.json", rule_or_cve: "CVE-2020-8203", severity: HIGH}
+  - {id: LB-018, tool: trivy, target: "billing-ui/package-lock.json", rule_or_cve: "CVE-2021-23337", severity: HIGH}
+  - {id: LB-019, tool: trivy, target: "billing-ui/package-lock.json", rule_or_cve: "CVE-2021-44906", severity: CRITICAL}
+  # --- trivy fs -- secretos y misconfiguracion
+  - {id: LB-020, tool: trivy, target: "billing-api/src/main/resources/application.properties", rule_or_cve: "aws-access-key-id", severity: CRITICAL}
+  - {id: LB-021, tool: trivy, target: "billing-api/src/main/resources/application.properties", rule_or_cve: "aws-secret-access-key", severity: CRITICAL}
+  - {id: LB-022, tool: trivy, target: "billing-api/Dockerfile", rule_or_cve: "DS-0002", severity: HIGH}
+  - {id: LB-023, tool: trivy, target: "billing-api/Dockerfile", rule_or_cve: "DS-0031", severity: CRITICAL}
+  - {id: LB-024, tool: trivy, target: "billing-api/Dockerfile", rule_or_cve: "DS-0001", severity: MEDIUM}
+  - {id: LB-025, tool: trivy, target: "billing-ui/Dockerfile", rule_or_cve: "DS-0002", severity: HIGH}
+  # --- trivy image (verificado; la imagen base debian 11.4 sale con EOSL=true)
+  - {id: LB-026, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2021-44228", severity: CRITICAL}
+  - {id: LB-027, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2021-45046", severity: CRITICAL}
+  - {id: LB-028, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2021-45105", severity: HIGH}
+  - {id: LB-029, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2022-22965", severity: CRITICAL}
+  - {id: LB-030, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2022-1471", severity: HIGH}
+  - {id: LB-031, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "CVE-2020-36518", severity: HIGH}
+  - {id: LB-032, tool: trivy, target: "legacy-billing/billing-api:dev", rule_or_cve: "os-eosl", severity: HIGH}
+  - {id: LB-033, tool: trivy, target: "legacy-billing/ui:dev", rule_or_cve: "CVE-2020-8203", severity: HIGH}
+  - {id: LB-034, tool: trivy, target: "legacy-billing/ui:dev", rule_or_cve: "CVE-2021-23337", severity: HIGH}
+  - {id: LB-035, tool: trivy, target: "legacy-billing/ui:dev", rule_or_cve: "CVE-2021-44906", severity: CRITICAL}
+  # --- gitleaks 8.30.1 (verificado con `gitleaks dir`; sin rule de secreto AWS, la secret key sale como generic-api-key)
+  - {id: LB-036, tool: gitleaks, target: "billing-api/src/main/resources/application.properties", rule_or_cve: "aws-access-token", severity: CRITICAL}
+  - {id: LB-037, tool: gitleaks, target: "billing-api/src/main/resources/application.properties", rule_or_cve: "generic-api-key", severity: HIGH}
+  - {id: LB-038, tool: gitleaks, target: "billing-api/Dockerfile", rule_or_cve: "generic-api-key", severity: HIGH}
+  # --- hadolint 2.12.0 (verificado; severity = nivel de hadolint)
+  - {id: LB-039, tool: hadolint, target: "billing-api/Dockerfile", rule_or_cve: "DL3007", severity: warning}
+  - {id: LB-040, tool: hadolint, target: "billing-api/Dockerfile", rule_or_cve: "DL3020", severity: error}
+  - {id: LB-041, tool: hadolint, target: "billing-api/Dockerfile", rule_or_cve: "DL3002", severity: warning}
+  # --- banned-versions (OPA/conftest, politica central ADR-0009) -- NO verificado localmente: la politica vive en pipeline-library
+  - {id: LB-042, tool: banned-versions, target: "billing-api/pom.xml", rule_or_cve: "jdk-min-21 (java.version=1.8)", severity: HIGH}
+  - {id: LB-043, tool: banned-versions, target: "billing-api/Dockerfile", rule_or_cve: "jdk-min-21 (openjdk:8u342-jre)", severity: HIGH}
+  - {id: LB-044, tool: banned-versions, target: "billing-api/pom.xml", rule_or_cve: "spring-boot-min-3.5 (2.5.15)", severity: HIGH}
+  - {id: LB-045, tool: banned-versions, target: "billing-api/pom.xml", rule_or_cve: "log4j-core-min-2.17.1 (2.14.1)", severity: CRITICAL}
+  - {id: LB-046, tool: banned-versions, target: "billing-ui/package.json", rule_or_cve: "node-min-22 (engines 18)", severity: HIGH}
+  - {id: LB-047, tool: banned-versions, target: "billing-ui/Dockerfile", rule_or_cve: "node-min-22 (node:18)", severity: HIGH}
+  # --- opengrep / zap -- NO verificados localmente (opengrep no instalado; ZAP corre contra el despliegue efimero en vuln-lab)
+  - {id: LB-048, tool: opengrep, target: "billing-api/src/main/java/lab/billing/InvoiceController.java", rule_or_cve: "java.spring.security.injection.tainted-sql-string.tainted-sql-string", severity: ERROR}
+  - {id: LB-049, tool: zap, target: "GET /api/invoices/search?customer=", rule_or_cve: "40018 (SQL Injection)", severity: HIGH}

@@ -1,0 +1,10 @@
+# Maven
+billing-api/target/
+# Node
+billing-ui/node_modules/
+# IDE / entorno
+.idea/
+.vscode/
+*.iml
+.env
+*.log

@@ -1,0 +1,12 @@
+{
+  "name": "billing-ui",
+  "version": "0.0.1",
+  "private": true,
+  "description": "UI minima de legacy-billing (vulnerable a proposito, solo laboratorio)",
+  "engines": { "node": "18" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "lodash": "4.17.15",
+    "minimist": "1.2.5"
+  }
+}

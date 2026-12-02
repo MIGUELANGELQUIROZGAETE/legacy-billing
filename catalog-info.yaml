@@ -1,0 +1,28 @@
+apiVersion: lab/v1
+kind: System
+metadata:
+  name: legacy-billing
+  owner: team-billing
+  description: Facturación heredada. VULNERABLE A PROPÓSITO, solo para el vuln-lab (ADR-0017)
+spec:
+  lifecycle: vulnerable
+  deploy: vuln-lab-only
+  components:
+    - name: billing-api
+      type: springboot          # Spring Boot 2.5 / Java 8 (obsoleto a propósito)
+      path: billing-api
+      port: 8080
+      database: false           # H2 en memoria
+      provides: [billing-api]
+      consumes: []
+      publishes: []
+      schedule: null
+    - name: billing-ui
+      type: angular             # no es Angular: es Node 18; usa este tipo por puerto 8080 y /healthz
+      path: billing-ui
+      port: 8080
+      database: false
+      provides: []
+      consumes: [billing-api]
+      publishes: []
+      schedule: null

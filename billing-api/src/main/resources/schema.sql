@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS invoices (
+  id BIGINT PRIMARY KEY,
+  customer VARCHAR(100) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  status VARCHAR(20) NOT NULL
+);
