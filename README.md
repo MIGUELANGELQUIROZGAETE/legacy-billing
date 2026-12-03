@@ -58,4 +58,4 @@ La lista completa y verificable por máquina está en `expected-findings.yaml`.
 - `docker build` de ambas imágenes: OK.
 - `trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL .`: reporta los CVE, los dos secretos AWS y los misconfig de la tabla.
 - `trivy image legacy-billing/billing-api:dev`: reporta log4j, Spring, snakeyaml y jackson, y marca el SO como EOSL.
-- gitleaks 8.30.1 y hadolint 2.12.0 (por Docker): detectan lo indicado en `expected-findings.yaml`. Las entradas de `banned-versions`, `opengrep` y `zap` no se verificaron localmente.
+- gitleaks 8.30.1 y hadolint 2.12.0 (por Docker): detectan lo indicado en `expected-findings.yaml`. Las entradas de `banned-versions` y `zap` no se verificaron localmente; la de `opengrep` (`lab.sql-concat`) se verificó con la `pipeline-library`.

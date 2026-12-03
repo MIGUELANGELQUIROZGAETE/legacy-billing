@@ -57,6 +57,7 @@ findings:
   - {id: LB-045, tool: banned-versions, target: "billing-api/pom.xml", rule_or_cve: "log4j-core-min-2.17.1 (2.14.1)", severity: CRITICAL}
   - {id: LB-046, tool: banned-versions, target: "billing-ui/package.json", rule_or_cve: "node-min-22 (engines 18)", severity: HIGH}
   - {id: LB-047, tool: banned-versions, target: "billing-ui/Dockerfile", rule_or_cve: "node-min-22 (node:18)", severity: HIGH}
-  # --- opengrep / zap -- NO verificados localmente (opengrep no instalado; ZAP corre contra el despliegue efimero en vuln-lab)
-  - {id: LB-048, tool: opengrep, target: "billing-api/src/main/java/lab/billing/InvoiceController.java", rule_or_cve: "java.spring.security.injection.tainted-sql-string.tainted-sql-string", severity: ERROR}
+  # --- opengrep (verificado con Opengrep 2.1.0: reglas del lab de pipeline-library + sast-rules de GitLab, solo ERROR; las reglas de GitLab no marcan este codigo)
+  - {id: LB-048, tool: opengrep, target: "billing-api/src/main/java/lab/billing/InvoiceController.java", rule_or_cve: "lab.sql-concat", severity: ERROR}
+  # --- zap -- NO verificado localmente (ZAP corre contra el despliegue efimero en vuln-lab)
   - {id: LB-049, tool: zap, target: "GET /api/invoices/search?customer=", rule_or_cve: "40018 (SQL Injection)", severity: HIGH}
